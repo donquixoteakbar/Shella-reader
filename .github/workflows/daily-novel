@@ -1,0 +1,32 @@
+name: Daily Shella Novel
+
+on:
+  schedule:
+    # 22:00 UTC = 05:00 WIB setiap hari
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+
+jobs:
+  publish-daily-chapter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Verify helper logic
+        run: node scripts/test-local.mjs
+
+      - name: Generate and publish today's chapter
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: node scripts/daily-novel.mjs
