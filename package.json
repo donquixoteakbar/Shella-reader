@@ -1,0 +1,13 @@
+{
+  "name": "shella-auto-novelist",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "daily": "node scripts/daily-novel.mjs",
+    "test": "node scripts/test-local.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0"
+  }
+}
